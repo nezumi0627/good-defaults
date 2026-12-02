@@ -1,28 +1,33 @@
 # Good Defaults
 
-Good Defaults is a Codex skill for people who want solid, idiomatic code and useful project docs without spending time choosing among every style guide.
+Good Defaults is a Codex skill for people who want solid code and useful project docs without spending time choosing among every style guide.
 
-It checks the repository's own patterns and tooling first, then applies the smallest relevant set of language conventions, engineering practices, and documentation guidance.
+It checks the repository's own rules and tools first. When those are missing, it points to a practical language guide and explains where the guide's scope ends.
 
 ## Install
 
-Copy this folder into your Codex skills directory:
+Download and extract the repository ZIP. From the extracted `good-defaults` directory, run this in PowerShell:
 
-```text
-~/.codex/skills/good-defaults/
+```powershell
+$destination = Join-Path $HOME '.codex\skills\good-defaults'
+New-Item -ItemType Directory -Path $destination -Force | Out-Null
+Copy-Item .\SKILL.md $destination -Force
+$references = Join-Path $destination 'references'
+New-Item -ItemType Directory -Path $references -Force | Out-Null
+Copy-Item .\references\* $references -Recurse -Force
 ```
 
-On Windows, the usual location is:
+This installs to the usual Windows location:
 
 ```text
 %USERPROFILE%\.codex\skills\good-defaults\
 ```
 
-Restart or refresh Codex if the skill list does not update.
+For macOS/Linux, copy `SKILL.md` and `references/` into `~/.codex/skills/good-defaults/`. Keep `references` beside `SKILL.md`; the skill links to those files for language and documentation lookups. Restart or refresh Codex if the skill list does not update.
 
 ## Use
 
-Invoke it explicitly with `$good-defaults`, or describe the coding or documentation task. Examples:
+Invoke it explicitly with `$good-defaults`, or describe a coding or documentation task where you want the repository's conventions applied. Examples:
 
 ```text
 $good-defaults Review this Python module and make it idiomatic for this project.
@@ -32,11 +37,9 @@ $good-defaults Review this Python module and make it idiomatic for this project.
 $good-defaults Update the README quick start to match the current scripts.
 ```
 
-## What it covers
+## Included references
 
-- Language idioms and common guides such as PEP 8, Effective Go, Rust API Guidelines, and C++ Core Guidelines
-- Existing formatter, linter, type checker, and repository conventions
-- README, setup, usage, and contributor documentation
-- Keeping changes small and avoiding invented project rules
+- [`references/guide-map.md`](references/guide-map.md): language idioms, named guides, formatter tools, and scope notes
+- [`references/project-docs.md`](references/project-docs.md): README sections and common project documentation files
 
-The skill does not replace specialized security, accessibility, safety, or compliance reviews when those are needed.
+The skill does not replace specialized security, accessibility, safety, or compliance reviews. This repository does not currently include a license; public visibility alone does not grant reuse permissions.

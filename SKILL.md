@@ -1,40 +1,29 @@
 ---
 name: good-defaults
-description: Apply the right language idioms, engineering practices, and project documentation conventions with minimal effort. Use when writing, changing, reviewing, or documenting code and the user wants practical defaults without a standards research project.
+description: Use when changing or reviewing code, READMEs, or project docs in a repository where local conventions, language idioms, or documentation formats need to be identified.
 metadata:
-  short-description: Good defaults for code and docs
+  short-description: Practical defaults for code and docs
 ---
 
 # Good Defaults
 
-Make code and documentation feel native to the project with as little ceremony as possible. Discover the project's actual conventions, apply the smallest relevant set, and keep moving.
+Choose the project's good defaults for the user. Spend effort only where a decision affects correctness, consistency, maintenance, or reader understanding.
 
-## Default workflow
+## Quick path
 
-1. **Identify the context.** Inspect changed files, nearby examples, project manifests, formatter/linter configuration, and relevant README or contributor guidance. Determine the language, framework, runtime, and repository rules from evidence.
-2. **Prefer local convention.** Follow existing patterns unless they conflict with an explicit requirement, a clear correctness issue, or documented project guidance. Avoid introducing a second style system without a reason.
-3. **Apply idiomatic patterns.** Use the language's standard constructs and ecosystem conventions. Choose clarity and correctness over cleverness, compressed code, or fashionable abstractions.
-4. **Use existing tools.** Follow configured formatters, linters, type checkers, and project scripts. Do not add dependencies or tooling just to enforce a generic guide.
-5. **Handle docs in scope.** When asked to document, or when behavior, setup, configuration, or public APIs materially change, update the relevant README or documentation. Keep claims aligned with implementation and include only useful sections.
-6. **Report the result.** Briefly state the conventions followed and relevant files or checks. Distinguish checks actually run from recommendations.
+1. **Look nearby first.** Read applicable `AGENTS.md` files, the relevant README/contributor docs, adjacent code, manifests, and formatter/linter configuration. Treat explicit project instructions and configured tools as the strongest evidence.
+2. **Reuse the project's choices.** Follow local patterns unless they conflict with a requirement or a clear defect. Do not introduce a competing guide, dependency, or abstraction just to make the code look more modern.
+3. **When guidance is missing, choose one sensible default.** Use the language guide in [the guide map](references/guide-map.md) that best fits the language and task. For mixed-language repositories, decide per component. Read only the relevant entry.
+4. **Check scope and freshness.** A style guide is not automatically a design, security, safety, or compliance standard. Check the guide's own scope and currency before relying on a version-sensitive or high-impact rule. If no strong choice exists, make a small conventional choice and state the assumption.
+5. **Update docs when the change makes them stale or the user asks.** Use [project documentation guidance](references/project-docs.md). Verify commands and configuration against the repository; do not invent usage, support, or setup claims.
+6. **Keep the patch focused.** Avoid repository-wide rewrites, speculative cleanup, and polishing unrelated files. Use configured formatters or checks when they are relevant to the task.
 
-## Choose standards that fit
+## Output
 
-- Treat *Pythonic*, *idiomatic Go*, and *idiomatic Rust* as descriptions of conventional code, not rigid certification labels.
-- Use named guides when the repository adopts them or they resolve a real decision. Examples include PEP 8, Effective Go, Rust API Guidelines, C++ Core Guidelines, Effective Dart, Swift API Design Guidelines, Kotlin Coding Conventions, PSR-12, and Tidyverse Style Guide.
-- For JavaScript and TypeScript, prefer configured lint/format rules and existing conventions. Guides such as Airbnb or Google style apply when the project adopts them.
-- For safety-critical, security-sensitive, regulated, or public API work, use relevant stricter guidance when warranted. Do not imply ordinary style cleanup is a security or compliance audit.
-- In multi-language repositories, choose per component; do not impose one language's conventions on another.
+State the chosen convention only when it helps explain a decision. Report changed files and checks actually run; label unrun checks as unrun. Do not call work “Pythonic,” “idiomatic,” or compliant with a named standard unless the code or docs were considered against that guidance.
 
-## README and project documentation
+## Boundaries
 
-Adapt documentation to the repository and audience. A README may need a project summary, verified quick start, prerequisites, configuration, common usage, limitations, real development commands, contribution guidance, license, or relevant links. Include only what helps readers act.
-
-Do not fill templates mechanically, invent commands or support claims, expose secrets, or duplicate detailed documentation that already has a clear home. For changelogs, contribution rules, and behavior policies, follow the project's chosen format; Keep a Changelog and Contributor Covenant are optional choices, not universal requirements.
-
-## Keep it lightweight
-
-- Keep changes proportional to the request; do not refactor broadly just to make code more idiomatic.
-- Do not invent repository policies, commands, supported platforms, compatibility claims, or badges.
-- Do not rewrite unrelated documentation or apply speculative formatting repository-wide.
-- If conflicting guidance or audience needs materially affect the result, make the narrowest reasonable choice and explain it briefly. Ask only when ambiguity blocks a sound result.
+- Existing project policy wins over a generic guide unless it conflicts with an explicit requirement or clear correctness issue.
+- Keep safety, security, accessibility, API design, and regulatory review scoped to the actual request; ordinary style work does not replace those reviews.
+- Ask only when an unresolved choice materially changes the result and cannot be inferred from the repository or request.
