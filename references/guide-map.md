@@ -30,6 +30,16 @@ Use this as a starting point, not a checklist. Prefer a repository's adopted gui
 | SQL | Existing schema and query conventions; configured SQL formatter | There is no single cross-database style standard. Check the target database and migration patterns. |
 | Markdown | Repository docs conventions; [CommonMark](https://commonmark.org/) for syntax | CommonMark defines syntax, not editorial style. |
 
+## Per-language profiles
+
+Each profile covers paradigm and object-oriented design, idiomatic constructs, file/module boundaries, data and failures, and common project structure. Read only the relevant language section.
+
+- [Dynamic and object-oriented languages](language-profiles/dynamic.md): Python, JavaScript, TypeScript, Ruby, PHP, Lua
+- [Managed and application languages](language-profiles/managed.md): Java, C#, Kotlin, Swift, Dart, Objective-C
+- [Systems and resource-oriented languages](language-profiles/systems.md): C, C++, Go, Rust
+- [Functional and data languages](language-profiles/functional-data.md): Scala, Elixir, Haskell, R, Julia
+- [Shell, query, and document languages](language-profiles/data-and-docs.md): Shell/Bash, SQL, HTML/CSS, Markdown
+
 ## How to apply a guide
 
 - Confirm the guide is relevant to the language version, framework, and task.

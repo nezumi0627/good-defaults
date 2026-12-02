@@ -39,7 +39,8 @@ $good-defaults Update the README quick start to match the current scripts.
 
 ## Included references
 
-- [`references/guide-map.md`](references/guide-map.md): language idioms, named guides, formatter tools, and scope notes
+- [`references/guide-map.md`](references/guide-map.md): named guides, formatter tools, and scope notes
+- `references/language-profiles/`: 25 language and document profiles covering idioms, object-oriented design, file/module boundaries, data/errors, and project structure
 - [`references/project-docs.md`](references/project-docs.md): README sections and common project documentation files
 
 The skill does not replace specialized security, accessibility, safety, or compliance reviews. This repository does not currently include a license; public visibility alone does not grant reuse permissions.
